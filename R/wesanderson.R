@@ -1,6 +1,9 @@
 #' @title wesanderson
 #' @name wesanderson
 #' @docType package
-#' @details list of palettes from Wes Anderson movies
 #' @description list of palettes from Wes Anderson movies
+#'
+#' @section Citation:
+#' Run \code{citation("wesanderson")} to cite the installed version of the
+#' package. For a BibTeX entry, run \code{toBibtex(citation("wesanderson"))}.
 NULL
