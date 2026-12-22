@@ -50,6 +50,11 @@ wes_palettes <- list(
 #'   to automatically interpolate between colours.
 #'   @importFrom graphics rgb rect par image text
 #' @return A vector of colours.
+#' @details
+#' To keep group colours consistent across plots, name the palette once using
+#' the full set of group values. Look up a subset by its group names, or pass
+#' the full named palette to \code{ggplot2::scale_colour_manual()} or
+#' \code{ggplot2::scale_fill_manual()} in each plot.
 #' @export
 #' @keywords colors
 #' @examples
@@ -63,6 +68,12 @@ wes_palettes <- list(
 #' # colours
 #' pal <- wes_palette(21, name = "Zissou1", type = "continuous")
 #' image(volcano, col = pal)
+#'
+#' # Reuse the same mapping even when one group is absent.
+#' groups <- c("control", "low", "high")
+#' colours <- stats::setNames(wes_palette("Royal2", length(groups)), groups)
+#' shown <- factor(c("high", "control", "high"))
+#' colours[as.character(shown)]
 wes_palette <- function(name, n, type = c("discrete", "continuous")) {
   type <- match.arg(type)
 

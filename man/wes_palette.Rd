@@ -31,6 +31,12 @@ A vector of colours.
 \description{
 These are a handful of color palettes from Wes Anderson movies.
 }
+\details{
+To keep group colours consistent across plots, name the palette once using
+the full set of group values. Look up a subset by its group names, or pass
+the full named palette to \code{ggplot2::scale_colour_manual()} or
+\code{ggplot2::scale_fill_manual()} in each plot.
+}
 \examples{
 wes_palette("Royal1")
 wes_palette("GrandBudapest1")
@@ -42,5 +48,11 @@ wes_palette("Cavalcanti1", 3)
 # colours
 pal <- wes_palette(21, name = "Zissou1", type = "continuous")
 image(volcano, col = pal)
+
+# Reuse the same mapping even when one group is absent.
+groups <- c("control", "low", "high")
+colours <- stats::setNames(wes_palette("Royal2", length(groups)), groups)
+shown <- factor(c("high", "control", "high"))
+colours[as.character(shown)]
 }
 \keyword{colors}
